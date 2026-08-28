@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Detector facial con Python y OpenCV">
+    <title>Reconocedor de Caras</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <section class="hero">
+            <p class="eyebrow">OpenCV + Flask</p>
+            <h1>Deteccion facial</h1>
+            <p>Sube una imagen para localizar los rostros presentes.</p>
+        </section>
+
+        <section class="card">
+            <form id="upload-form">
+                <label class="dropzone" id="dropzone" for="image">
+                    <span class="drop-title">Selecciona una imagen</span>
+                    <span class="drop-text">Arrastra una imagen aqui o haz clic para seleccionarla</span>
+                    <span id="file-name" class="file-name">Ninguna imagen seleccionada</span>
+                    <input id="image" name="image" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required>
+                </label>
+                <div id="preview" class="preview hidden">
+                    <img id="preview-image" alt="Vista previa de la imagen seleccionada">
+                </div>
+                <button id="submit-button" type="submit">Detectar rostros</button>
+            </form>
+
+            <div id="status" class="status" role="status" aria-live="polite"></div>
+
+            <section id="result" class="result hidden">
+                <div class="result-header">
+                    <h2>Resultado</h2>
+                    <strong id="count"></strong>
+                </div>
+                <img id="result-image" alt="Imagen procesada con los rostros detectados">
+            </section>
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
